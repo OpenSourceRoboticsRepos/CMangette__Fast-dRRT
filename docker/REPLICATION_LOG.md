@@ -68,7 +68,8 @@ Path lengths per vehicle were 46-74 m. The trajectory horizon was 18-19 s at v_o
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/IROS/2020/repos/CMangette__Fast-dRRT
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/CMangette__Fast-dRRT.git
+cd CMangette__Fast-dRRT
 docker build --progress=plain -t osrr/cmangette__fast-drrt:demo .
 docker run --rm --name osrr_fastdrrt osrr/cmangette__fast-drrt:demo          # ~6 min (5 min of it is the dRRT* 12-vehicle timeout)
 docker run --rm -e PLANNER=fast_dRRT -e NROBOTS=12 -e SEED=4 osrr/cmangette__fast-drrt:demo octave-cli /repo/docker/run_demo.m
