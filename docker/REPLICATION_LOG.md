@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/run_demo.m, docker/test_polyshape_shim.m, docker/octave_shim/polyshape.m, docker/octave_shim/round.m
 base_image: ubuntu:24.04 (apt GNU Octave 8.4.0)
-gpu_required: no
+gpu_required: "no"
 data: bundled (Local Controller/PRM_V6.mat, 24 MB pre-computed roadmaps for 12 vehicles)
 demo: Fast-dRRT composite planning for 12 car-like vehicles crossing an intersection (3 seeds) in Octave, goal + swept-volume conflict check, paper's velocity-profile stage; dRRT* baseline under 300 s limit
 run_command: docker build --progress=plain -t osrr/cmangette__fast-drrt:demo . && docker run --rm --name osrr_fastdrrt osrr/cmangette__fast-drrt:demo
 result: partial
-result_detail: Fast-dRRT solved the 12-vehicle intersection for 3/3 seeds (1.9 / 23.4 / 20.8 s, 18-20 composite steps, 0 swept-volume conflicts, all goals reached); dRRT* baseline: 4 vehicles 0.12 s, 12 vehicles no solution in 300 s; roadmap pre-computation and drivingScenario visualisation not run, swept polygons reconstructed
+result_detail: "Fast-dRRT solved the 12-vehicle intersection for 3/3 seeds (1.9 / 23.4 / 20.8 s, 18-20 composite steps, 0 swept-volume conflicts, all goals reached); dRRT* baseline: 4 vehicles 0.12 s, 12 vehicles no solution in 300 s; roadmap pre-computation and drivingScenario visualisation not run, swept polygons reconstructed"
 fixes: MATLAB polyshape objects in PRM_V6.mat unreadable in Octave -> swept polygons rebuilt from stored path samples as unions of vehicle rectangles; minimal polyshape classdef shim (union/overlaps/intersect via separating-axis test, validated vs brute force on 3000 pairs); round(x,n) shim; headless driver instead of Intersection_Simulation.m (hard-coded Windows paths, Automated Driving Toolbox)
 image_size: 924 MB
 build_minutes: 1
 work_minutes: 30
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
